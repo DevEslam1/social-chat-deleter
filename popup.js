@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const delayVal             = document.getElementById('delay-val');
   const maxChats             = document.getElementById('max-chats');
   const dryRun               = document.getElementById('dry-run');
+  const deleteUndetectedAfterOlder = document.getElementById('delete-undetected-after-older');
   const btnStart             = document.getElementById('btn-start');
   const btnPause             = document.getElementById('btn-pause');
   const btnStop              = document.getElementById('btn-stop');
@@ -52,6 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     chrome.storage.local.get({
       filterType: 'all', filterYear: 2025, filterMonths: 12,
       whitelist: '', delay: 4.5, maxChats: 25, dryRun: false,
+      deleteUndetectedAfterOlder: false,
     }, resolve)
   );
   filterType.value     = settings.filterType;
@@ -63,6 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   delayVal.innerText   = `${settings.delay}s`;
   maxChats.value       = settings.maxChats;
   dryRun.checked       = settings.dryRun;
+  deleteUndetectedAfterOlder.checked = settings.deleteUndetectedAfterOlder;
 
   // Auto-save
   const saveSettings = () => chrome.storage.local.set({
@@ -73,8 +76,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     delay: parseFloat(delaySlider.value) || 4.5,
     maxChats: parseInt(maxChats.value) || 25,
     dryRun: dryRun.checked,
+    deleteUndetectedAfterOlder: deleteUndetectedAfterOlder.checked,
   });
-  [filterType, filterYear, filterMonths, whitelistNames, delaySlider, maxChats, dryRun]
+  [filterType, filterYear, filterMonths, whitelistNames, delaySlider, maxChats, dryRun, deleteUndetectedAfterOlder]
     .forEach(el => el.addEventListener('change', saveSettings));
   delaySlider.addEventListener('input', saveSettings);
 
@@ -229,6 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       delay: (parseFloat(delaySlider.value) || 4.5) * 1000,
       maxChats: parseInt(maxChats.value) || 25,
       dryRun: dryRun.checked,
+      deleteUndetectedAfterOlder: deleteUndetectedAfterOlder.checked,
     };
 
     const send = () => {

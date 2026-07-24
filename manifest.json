@@ -1,41 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Social Chat Deleter & Filter",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Automate chat deletion on Facebook Messenger and Instagram with date filters, whitelists, and background operation.",
-  "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
-  },
-  "permissions": [
-    "storage",
-    "activeTab",
-    "scripting",
-    "notifications",
-    "tabs"
-  ],
-  "host_permissions": [
-    "https://*.facebook.com/*",
-    "https://*.messenger.com/*",
-    "https://*.instagram.com/*"
-  ],
-  "action": {
-    "default_popup": "popup.html",
-    "default_badge_background_color": "#6366f1"
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://*.facebook.com/messages*",
-        "https://*.messenger.com/*",
-        "https://*.instagram.com/direct/*"
-      ],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  "icons": { "16": "icon.png", "48": "icon.png", "128": "icon.png" },
+  "permissions": ["storage", "scripting", "notifications"],
+  "host_permissions": ["https://*.facebook.com/*", "https://*.messenger.com/*", "https://*.instagram.com/*"],
+  "action": { "default_popup": "popup.html", "default_badge_background_color": "#6366f1" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://*.facebook.com/messages*", "https://*.messenger.com/*", "https://*.instagram.com/direct/*", "https://*.instagram.com/direct/inbox/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
 }

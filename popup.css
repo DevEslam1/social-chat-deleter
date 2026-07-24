@@ -662,6 +662,14 @@ body {
   padding: 8px 16px 14px;
   letter-spacing: 0.2px;
 }
+.credits a {
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.credits a:hover {
+  opacity: 1 !important;
+  transform: scale(1.1);
+}
 
 /* ─── Utility ─────────────────────────────────────────────────────────────── */
 .hidden { display: none !important; }

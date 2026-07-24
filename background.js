@@ -57,6 +57,28 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }, () => { void chrome.runtime.lastError; });
       break;
     }
+    case 'MAIN_WORLD_CLICK': {
+      chrome.scripting.executeScript({
+        target: { tabId: tabId },
+        world: 'MAIN',
+        args: [message.clickId, message.cx, message.cy],
+        func: (clickId, cx, cy) => {
+          const el = document.querySelector(`[data-tg-click-id="${clickId}"]`);
+          if (el) {
+            el.dispatchEvent(new MouseEvent('click', {
+              bubbles: true,
+              cancelable: true,
+              clientX: cx,
+              clientY: cy
+            }));
+            el.removeAttribute('data-tg-click-id');
+          }
+        }
+      }, () => {
+        sendResponse({ success: true });
+      });
+      return true; // keep channel open
+    }
   }
 });
 
